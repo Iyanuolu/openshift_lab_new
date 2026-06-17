@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Carter | Photographer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f6f6f6',
+                            100: '#e7e7e7',
+                            200: '#d1d1d1',
+                            300: '#b0b0b0',
+                            400: '#888888',
+                            500: '#6d6d6d',
+                            600: '#5d5d5d',
+                            700: '#4f4f4f',
+                            800: '#454545',
+                            900: '#3d3d3d',
+                            950: '#121212', // Main background
+                        },
+                        accent: '#eab308', // Subtle gold/yellow accent
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for things Tailwind doesn't cover natively */
+        body {
+            background-color: #121212;
+            color: #f6f6f6;
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Hide scrollbar for lightbox but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Image loading fade-in */
+        .img-loaded {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Filter button active state */
+        .filter-btn.active {
+            border-bottom-color: #eab308;
+            color: #eab308;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-black">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 py-4 px-6 md:px-12 bg-gradient-to-b from-brand-950/80 to-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-bold tracking-wider text-white z-50">
+                A.CARTER
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center text-sm uppercase tracking-widest font-medium text-gray-300">
+                <a href="#home" class="hover:text-accent transition-colors">Home</a>
+                <a href="#portfolio" class="hover:text-accent transition-colors">Portfolio</a>
+                <a href="#about" class="hover:text-accent transition-colors">About</a>
+                <a href="#contact" class="hover:text-accent transition-colors">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white z-50 p-2">
+                <i class="ph ph-list text-3xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-950 flex flex-col justify-center items-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-300 z-40">
+            <a href="#home" class="mobile-link text-2xl font-serif text-gray-300 hover:text-accent transition-colors">Home</a>
+            <a href="#portfolio" class="mobile-link text-2xl font-serif text-gray-300 hover:text-accent transition-colors">Portfolio</a>
+            <a href="#about" class="mobile-link text-2xl font-serif text-gray-300 hover:text-accent transition-colors">About</a>
+            <a href="#contact" class="mobile-link text-2xl font-serif text-gray-300 hover:text-accent transition-colors">Contact</a>
+            
+            <div class="flex space-x-6 pt-8">
+                <a href="#" class="text-gray-400 hover:text-white"><i class="ph ph-instagram-logo text-3xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i class="ph ph-twitter-logo text-3xl"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1452423668729-43a98052d3ee?auto=format&fit=crop&q=80&w=2000" 
+                 alt="Hero Background" 
+                 class="w-full h-full object-cover object-center opacity-40 scale-105 transform transition-transform duration-[20s] hover:scale-100" />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/20 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+            <h2 class="text-accent tracking-[0.2em] text-sm md:text-base uppercase mb-4 opacity-0 img-loaded" style="animation-delay: 0.2s;">Professional Photographer</h2>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight opacity-0 img-loaded" style="animation-delay: 0.4s;">
+                Capturing The <br/><span class="italic font-light">Essence</span> of Life
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-0 img-loaded" style="animation-delay: 0.6s;">
+                Based in New York. Specializing in fine art portraiture, breathtaking landscapes, and editorial stories.
+            </p>
+            <div class="opacity-0 img-loaded" style="animation-delay: 0.8s;">
+                <a href="#portfolio" class="inline-block border border-white/30 px-8 py-4 uppercase tracking-widest text-sm hover:bg-white hover:text-brand-950 transition-all duration-300 backdrop-blur-sm">
+                    View Portfolio
+                </a>
+            </div>
+        </div>
+
+        <a href="#portfolio" class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 hover:text-white transition-colors animate-bounce z-10">
+            <i class="ph ph-arrow-down text-3xl"></i>
+        </a>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-6 md:px-12 max-w-screen-2xl mx-auto bg-brand-950">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Selected Works</h2>
+            <div class="w-16 h-[1px] bg-accent mx-auto mb-8"></div>
+            
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-6 text-sm uppercase tracking-widest text-gray-400">
+                <button class="filter-btn active border-b-2 border-transparent pb-1 transition-all" data-filter="all">All</button>
+                <button class="filter-btn border-b-2 border-transparent pb-1 transition-all" data-filter="portrait">Portrait</button>
+                <button class="filter-btn border-b-2 border-transparent pb-1 transition-all" data-filter="landscape">Landscape</button>
+                <button class="filter-btn border-b-2 border-transparent pb-1 transition-all" data-filter="editorial">Editorial</button>
+            </div>
+        </div>
+
+        <!-- Masonry Grid -->
+        <div class="columns-1 sm:columns-2 lg:columns-3 gap-6" id="gallery">
+            
+            <!-- Item 1: Portrait -->
+            <div class="masonry-item group relative overflow-hidden bg-brand-900 rounded-sm cursor-pointer" data-category="portrait" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800" alt="Portrait" class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+                    <h3 class="font-serif text-2xl text-white mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Ethereal Beauty</h3>
+                    <p class="text-accent text-sm tracking-widest uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Portrait</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Landscape -->
+            <div class="masonry-item group relative overflow-hidden bg-brand-900 rounded-sm cursor-pointer" data-category="landscape" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&q=80&w=800" alt="Landscape" class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+                    <h3 class="font-serif text-2xl text-white mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Morning Mist</h3>
+                    <p class="text-accent text-sm tracking-widest uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Landscape</p>
+                </div>
+            </div>
+
+            <!-- Item 3: Editorial -->
+            <div class="masonry-item group relative overflow-hidden bg-brand-900 rounded-sm cursor-pointer" data-category="editorial" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800" alt="Editorial" class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+                    <h3 class="font-serif text-2xl text-white mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Urban Love</h3>
+                    <p class="text-accent text-sm tracking-widest uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Editorial</p>
+                </div>
+            </div>
+
+            <!-- Item 4: Portrait -->
+            <div class="masonry-item group relative overflow-hidden bg-brand-900 rounded-sm cursor-pointer" data-category="portrait" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=800" alt="Portrait" class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+                    <h3 class="font-serif text-2xl text-white mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Shadows & Light</h3>
+                    <p class="text-accent text-sm tracking-widest uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Portrait</p>
+                </div>
+            </div>
+
+            <!-- Item 5: Landscape -->
+            <div class="masonry-item group relative overflow-hidden bg-brand-900 rounded-sm cursor-pointer" data-category="landscape" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&q=80&w=800" alt="Landscape" class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+                    <h3 class="font-serif text-2xl text-white mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Alpine Horizons</h3>
+                    <p class="text-accent text-sm tracking-widest uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Landscape</p>
+                </div>
+            </div>
+
+            <!-- Item 6: Editorial -->
+            <div class="masonry-item group relative overflow-hidden bg-brand-900 rounded-sm cursor-pointer" data-category="editorial" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=800" alt="Editorial" class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+                    <h3 class="font-serif text-2xl text-white mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">The Celebration</h3>
+                    <p class="text-accent text-sm tracking-widest uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Editorial</p>
+                </div>
+            </div>
+            
+            <!-- Item 7: Portrait -->
+            <div class="masonry-item group relative overflow-hidden bg-brand-900 rounded-sm cursor-pointer" data-category="portrait" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=800" alt="Portrait" class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-6 text-center">
+                    <h3 class="font-serif text-2xl text-white mb-2 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">Raw Emotion</h3>
+                    <p class="text-accent text-sm tracking-widest uppercase translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">Portrait</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 md:px-12 bg-brand-900">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-16">
+            <div class="w-full md:w-1/2">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1554046920-90dcac415bb6?auto=format&fit=crop&q=80&w=800" alt="Alex Carter - Photographer" class="w-full object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 border-b-2 border-r-2 border-accent hidden md:block"></div>
+                    <div class="absolute -top-6 -left-6 w-32 h-32 border-t-2 border-l-2 border-accent hidden md:block"></div>
+                </div>
+            </div>
+            
+            <div class="w-full md:w-1/2 space-y-6">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-2">Behind the Lens</h2>
+                <div class="w-16 h-[1px] bg-accent mb-6"></div>
+                
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    I'm Alex, a visual storyteller based in the heart of New York City. With over a decade of experience looking through the viewfinder, I've developed a deep passion for capturing the raw, unscripted moments that make us human.
+                </p>
+                <p class="text-gray-400 leading-relaxed">
+                    My approach is unobtrusive and organic. I believe that the best photographs are born not from rigid posing, but from authentic connection and the masterful play of light and shadow. Whether it's a dramatic landscape or an intimate portrait, my goal is to create imagery that evokes emotion and stands the test of time.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-8 pt-6 border-t border-brand-800 mt-8">
+                    <div>
+                        <h4 class="text-white font-serif text-xl mb-2">Exhibitions</h4>
+                        <ul class="text-gray-400 space-y-2 text-sm">
+                            <li>2025 - "Urban Souls" Gallery NYC</li>
+                            <li>2024 - Paris Photo Fest</li>
+                            <li>2023 - Light & Shadow, Tokyo</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-serif text-xl mb-2">Equipment</h4>
+                        <ul class="text-gray-400 space-y-2 text-sm">
+                            <li>Sony A7R V</li>
+                            <li>Leica M11</li>
+                            <li>Profoto Lighting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 md:px-12 bg-brand-950 relative overflow-hidden">
+        <!-- Abstract BG Elements -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-800 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-5 translate-y-1/2 -translate-x-1/2"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Let's Work Together</h2>
+            <p class="text-gray-400 mb-12 max-w-xl mx-auto">Available for editorial assignments, portraits, and commercial projects worldwide. Send a message to discuss your vision.</p>
+            
+            <form id="contactForm" class="space-y-6 text-left max-w-2xl mx-auto bg-brand-900/50 p-8 md:p-12 rounded-sm backdrop-blur-sm border border-brand-800">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label for="name" class="text-xs uppercase tracking-widest text-gray-400">Name</label>
+                        <input type="text" id="name" required class="w-full bg-brand-950 border border-brand-700 text-white px-4 py-3 focus:outline-none focus:border-accent transition-colors rounded-sm">
+                    </div>
+                    <div class="space-y-2">
+                        <label for="email" class="text-xs uppercase tracking-widest text-gray-400">Email</label>
+                        <input type="email" id="email" required class="w-full bg-brand-950 border border-brand-700 text-white px-4 py-3 focus:outline-none focus:border-accent transition-colors rounded-sm">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label for="message" class="text-xs uppercase tracking-widest text-gray-400">Message</label>
+                    <textarea id="message" rows="5" required class="w-full bg-brand-950 border border-brand-700 text-white px-4 py-3 focus:outline-none focus:border-accent transition-colors rounded-sm resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-white text-brand-950 font-medium uppercase tracking-widest py-4 hover:bg-accent hover:text-white transition-colors duration-300">
+                    Send Inquiry
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 border-t border-brand-900 py-12 px-6 md:px-12 text-center">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <a href="#" class="font-serif text-xl font-bold tracking-wider text-white">
+                A.CARTER
+            </a>
+            
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-500 hover:text-accent transition-colors"><i class="ph ph-instagram-logo text-2xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-accent transition-colors"><i class="ph ph-twitter-logo text-2xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-accent transition-colors"><i class="ph ph-envelope-simple text-2xl"></i></a>
+            </div>
+            
+            <p class="text-gray-500 text-sm">
+                &copy; <span id="year"></span> Alex Carter Photography. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom Alert/Modal for form submission -->
+    <div id="alertModal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="bg-brand-900 border border-brand-700 p-8 max-w-sm w-full mx-4 relative z-10 text-center rounded-sm transform scale-95 transition-transform duration-300" id="alertBox">
+            <i class="ph ph-check-circle text-5xl text-accent mb-4 mx-auto"></i>
+            <h3 class="font-serif text-2xl text-white mb-2">Message Sent</h3>
+            <p class="text-gray-400 mb-6">Thank you for reaching out. I'll get back to you shortly.</p>
+            <button onclick="closeAlert()" class="border border-white/30 px-6 py-2 uppercase tracking-widest text-xs hover:bg-white hover:text-brand-950 transition-colors">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-brand-950/95 backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-4 md:p-12">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 md:top-10 md:right-10 text-gray-400 hover:text-white transition-colors z-10 bg-brand-900/50 p-3 rounded-full backdrop-blur-md">
+            <i class="ph ph-x text-2xl"></i>
+        </button>
+        
+        <div class="relative w-full h-full max-w-6xl max-h-screen flex items-center justify-center">
+            <img id="lightbox-img" src="" alt="Enlarged view" class="max-w-full max-h-full object-contain rounded-sm shadow-2xl transition-transform duration-500 transform scale-95">
+            
+            <div id="lightbox-caption" class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent text-center opacity-0 transition-opacity duration-300 delay-100">
+                <h3 id="lightbox-title" class="font-serif text-2xl md:text-3xl text-white mb-1"></h3>
+                <p id="lightbox-category" class="text-accent text-sm tracking-widest uppercase"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Set Current Year in Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brand-950', 'shadow-lg');
+                navbar.classList.remove('bg-gradient-to-b', 'from-brand-950/80', 'to-transparent');
+            } else {
+                navbar.classList.remove('bg-brand-950', 'shadow-lg');
+                navbar.classList.add('bg-gradient-to-b', 'from-brand-950/80', 'to-transparent');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+                menuIcon.classList.replace('ph-list', 'ph-x');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+                menuIcon.classList.replace('ph-x', 'ph-list');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.masonry-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        // Small timeout to allow display:block to apply before animating opacity
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.9)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300); // Wait for transition to finish
+                    }
+                });
+            });
+        });
+
+        // Lightbox Functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxCategory = document.getElementById('lightbox-category');
+
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const title = element.querySelector('h3').textContent;
+            const category = element.querySelector('p').textContent;
+
+            lightboxImg.src = img.src;
+            lightboxTitle.textContent = title;
+            lightboxCategory.textContent = category;
+
+            lightbox.classList.remove('opacity-0', 'pointer-events-none');
+            lightbox.classList.add('opacity-100', 'pointer-events-auto');
+            
+            // Animation delays for a polished feel
+            setTimeout(() => {
+                lightboxImg.classList.remove('scale-95');
+                lightboxImg.classList.add('scale-100');
+            }, 50);
+            
+            setTimeout(() => {
+                lightboxCaption.classList.remove('opacity-0');
+                lightboxCaption.classList.add('opacity-100');
+            }, 300);
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('opacity-100', 'pointer-events-auto');
+            lightbox.classList.add('opacity-0', 'pointer-events-none');
+            
+            lightboxImg.classList.remove('scale-100');
+            lightboxImg.classList.add('scale-95');
+            
+            lightboxCaption.classList.remove('opacity-100');
+            lightboxCaption.classList.add('opacity-0');
+            
+            document.body.style.overflow = 'auto';
+            
+            // Clear source after transition to prevent flicker on next open
+            setTimeout(() => {
+                lightboxImg.src = '';
+            }, 300);
+        }
+
+        // Close lightbox on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('opacity-0')) {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox on clicking outside image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target.classList.contains('relative')) {
+                closeLightbox();
+            }
+        });
+
+        // Form Submission Logic
+        const contactForm = document.getElementById('contactForm');
+        const alertModal = document.getElementById('alertModal');
+        const alertBox = document.getElementById('alertBox');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate form processing
+            const btn = contactForm.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Show Custom Alert
+                alertModal.classList.remove('opacity-0', 'pointer-events-none');
+                alertModal.classList.add('opacity-100', 'pointer-events-auto');
+                alertBox.classList.replace('scale-95', 'scale-100');
+                
+                // Reset form
+                contactForm.reset();
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 1000);
+        });
+
+        function closeAlert() {
+            alertModal.classList.remove('opacity-100', 'pointer-events-auto');
+            alertModal.classList.add('opacity-0', 'pointer-events-none');
+            alertBox.classList.replace('scale-100', 'scale-95');
+        }
+
+    </script>
+</body>
+</html>
